@@ -9,7 +9,10 @@ type User = {
   lastName: string;
 };
 
-export const createUser = async (prevState: any, formData: FormData) => {
+export const createUser = async (
+  prevState: string | null,
+  formData: FormData
+): Promise<string | null> => {
   'use server';
   console.log(prevState);
 

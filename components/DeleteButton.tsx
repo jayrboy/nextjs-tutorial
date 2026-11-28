@@ -7,7 +7,7 @@ function DeleteButton({ id }: { id: string }) {
       <input type="hidden" name="name" value="shakeAndBake" />
       <button
         type="submit"
-        className="bg-red-500 text-white text-xs rounded p-2"
+        className="bg-red-500 text-white text-xs rounded-sm p-2"
       >
         delete
       </button>

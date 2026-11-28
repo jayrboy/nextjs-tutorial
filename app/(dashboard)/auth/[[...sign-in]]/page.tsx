@@ -1,7 +1,11 @@
-const SignInPage = ({ params }: { params: { 'sign-in': string[] } }) => {
-  console.log(params);
-  console.log(params['sign-in'][1]);
-  
-  return <div>SignInPage :{params['sign-in'][1]}</div>;
+const SignInPage = async ({
+  params,
+}: {
+  params: Promise<{ 'sign-in'?: string[] }>;
+}) => {
+  const { 'sign-in': segments } = await params;
+  const secondSegment = segments?.[1];
+
+  return <div>SignInPage :{secondSegment}</div>;
 };
 export default SignInPage;

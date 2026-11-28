@@ -1,6 +1,25 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@source not "../README.md";
+
+/* Preserve the colors used by the app before the Tailwind v4 upgrade. */
+@theme {
+  --color-gray-200: #e5e7eb;
+  --color-gray-700: #374151;
+  --color-slate-500: #64748b;
+  --color-blue-500: #3b82f6;
+  --color-blue-700: #1d4ed8;
+  --color-red-500: #ef4444;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-gray-200);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 /* just an example, will remove */
 body {

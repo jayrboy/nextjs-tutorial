@@ -17,7 +17,7 @@ const fetchTours = async () => {
   console.log('##########');
 
   await new Promise((resolve) => setTimeout(resolve, 3000));
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: 'force-cache' });
   const data: Tour[] = await response.json();
 
   return data;
@@ -42,9 +42,8 @@ async function ToursPage() {
                   src={tour.image}
                   alt={tour.name}
                   fill
-                  sizes="(max-width:768) 100vw, (max-width:1200px) 50vw, 33vw"
-                  priority
-                  className="object-cover rounded"
+                  sizes="(min-width: 48rem) 23rem, 100vw"
+                  className="object-cover rounded-sm"
                 />
               </div>
               <h2>{tour.name}</h2>
